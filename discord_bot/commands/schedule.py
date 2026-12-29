@@ -15,10 +15,10 @@ from discord_bot.utils.messaging import DISCORD_MAX_MESSAGE_LENGTH
 async def send_escaped_message(ctx, message):
     """ Send the message to the identified interaction context, using backticks to escape it """
     try:
-        return await ctx.respond(f"```{message}```")
-    except Exception as e:
+        return await ctx.respond(f"```{message}```", ephemeral=True)
+    except Exception:
         log.error(f"[!] Unable to send message as reply to context, message length was {len(message)}")
-        await ctx.respond(f"I had a problem sending the response.")
+        await ctx.respond("I had a problem sending the response.", ephemeral=True)
 
 
 @bot.slash_command(guild_ids=DISCORD_GUILDS, description="Generate a schedule of res DM games")
@@ -30,7 +30,7 @@ async def generate_schedule(ctx, days: Option(int, "Number of days", required=Fa
 
     schedule: List[str] = []
     if not outstanding_games:
-        return await ctx.respond(f"No upcoming unannounced games in the next 90 days")
+        return await ctx.respond("No upcoming unannounced games in the next 90 days", ephemeral=True)
     
     for game in outstanding_games:
         # Should be done as a prefetch really - possible optimisation
